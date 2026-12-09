@@ -26,6 +26,7 @@
 //
 // Bonus: in start-1k-print-end, what changes if pipe := make(chan int, WORKERS)?
 //   Does output order change? Does anything get faster? When would the unbuffered version be the better choice?
+//	answer: yes, all go routines get scheduled almost instantly without anything blocking one to finish since a buffered channel allows the goroutines to run and finish without waiting for a reciever to read, but order isnt guranteed, and all the work load gets piled up, hence unbuffered channel would be more useful if we need a synchronous predictable workload
 package main
 
 import (
