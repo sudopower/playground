@@ -5,3 +5,7 @@ Cargo.lock
 *.png
 *.jpg
 .idea
+# vim swap/backup/undo files
+*.swp
+*~
+*.un~
