@@ -22,6 +22,7 @@
 //   Use a buffered channel `sem := make(chan struct{}, 4)` so at most 4 run at once.
 //   Wait for all of them to finish WITHOUT counting receives like in start-1k-print-end
 //   (hint: sync.WaitGroup). Total runtime should be about 500ms. Why?
+//	answer: runtime in this case is dependent on a: no of slots in semaphore, b: no of goroutines and c: sleep duration b/a * c
 //
 // Bonus: in start-1k-print-end, what changes if pipe := make(chan int, WORKERS)?
 //   Does output order change? Does anything get faster? When would the unbuffered version be the better choice?
@@ -30,24 +31,26 @@ package main
 import (
 	"fmt"
 	"time"
+	"sync"
 )
 
 func main() {
 	fmt.Println("start")
-	ch := make(chan int,3)
-	go func(){
-		now := time.Now()
-		for idx := range 5{
-			ch<-idx
-			fmt.Printf("sent:%d at %s\n",idx, time.Since(now))
-
-		}
-		close(ch)
-	}()
-
-	for val:= range ch{
-		time.Sleep(200*time.Millisecond)
-		fmt.Printf("recv:%d\n",val)
+	sem := make(chan struct{},4)
+	now := time.Now()
+	var wg sync.WaitGroup
+	for idx := range 20{
+		sem <- struct{}{}
+		wg.Add(1)
+		go func(){
+			defer wg.Done()
+			defer func(){<-sem}()
+			time.Sleep(100 * time.Millisecond)
+			fmt.Println(idx)
+		}()
 
 	}
+
+	wg.Wait()
+	fmt.Println(time.Since(now))
 }
