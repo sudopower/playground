@@ -68,7 +68,7 @@ Things to know:
 
 ## Next up
 
-1. **Challenge 6: fan-in with `select`** (in progress). Suggested file: `select/fan-in.go`.
+1. **Challenge 6: fan-in with `select`**: done 2026-12-12 (`select/fan-in.go`), including the 60 ms deadline stretch with `time.After`.
    - Write `producer(name string, n int, delay time.Duration) <-chan string`. It starts a goroutine that sends `n` values, waiting `delay` between sends, and closes the channel when it has finished.
    - Start two producers: 5 values each, one 10 ms apart and one 25 ms apart.
    - `main` merges both with one `select` loop that ends when both channels are closed. No hardcoded count.
@@ -92,7 +92,7 @@ Challenge 6 is the same exercise as the bonus in `select/main.go`, and challenge
 | 3 | Buffered vs unbuffered | done | `buffered-vs-unbuffered/drain-with-done.go` |
 | 4 | Range and close | not started | |
 | 5 | Comma-ok | not started | |
-| 6 | Fan-in with `select` | in progress | `select/fan-in.go` (suggested) |
+| 6 | Fan-in with `select` | done | `select/fan-in.go` |
 | 7 | Done channel cancellation | not started | |
 | 8 | Worker pool | not started | |
 | 9 | Pipeline | not started | |
@@ -147,6 +147,7 @@ The last column is filled in only where the answer was off. It holds the point t
 | Q33 | T12 | [q33.go](questions/q33.go), [q33-recover.go](questions/q33-recover.go) | `wg.Add(2)` but only one `Done`: which lines print, and how does it end? | correct | |
 | Q34 | T12 | [q34.go](questions/q34.go), [q34-slow.go](questions/q34-slow.go) | Goroutine closes `done` in the middle of its work, with a deferred print: which lines are guaranteed? | correct | |
 | Q35 | T13 | [q35.go](questions/q35.go), [q35-swapped.go](questions/q35-swapped.go) | Three defers, the first being `defer close(done)`: what prints, in what order? Then swap the first two. | correct | |
+| Q36 | T13 | [q36.go](questions/q36.go) | Goroutines with `defer wg.Done()` and `defer fmt.Println("deferred", i)`, then `i *= 10`: what prints, what is guaranteed? | open | |
 
 ## How this record is kept
 
