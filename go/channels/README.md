@@ -48,7 +48,7 @@ Things to know:
 | T10 | Nil channels in `select` | solid | Q30 correct, Q11a correct, Q10 partial |
 | T11 | Done channel and cancellation | untested | |
 | T12 | Exit races and `sync.WaitGroup` | solid | Q34 correct, Q33 correct, Q32 partial, Q19 correct, Q15b partial |
-| T13 | `defer` in goroutines | shaky | Q35 correct |
+| T13 | `defer` in goroutines | shaky | Q36 partial, Q35 correct |
 
 ### What to remember
 
@@ -147,7 +147,7 @@ The last column is filled in only where the answer was off. It holds the point t
 | Q33 | T12 | [q33.go](questions/q33.go), [q33-recover.go](questions/q33-recover.go) | `wg.Add(2)` but only one `Done`: which lines print, and how does it end? | correct | |
 | Q34 | T12 | [q34.go](questions/q34.go), [q34-slow.go](questions/q34-slow.go) | Goroutine closes `done` in the middle of its work, with a deferred print: which lines are guaranteed? | correct | |
 | Q35 | T13 | [q35.go](questions/q35.go), [q35-swapped.go](questions/q35-swapped.go) | Three defers, the first being `defer close(done)`: what prints, in what order? Then swap the first two. | correct | |
-| Q36 | T13 | [q36.go](questions/q36.go) | Goroutines with `defer wg.Done()` and `defer fmt.Println("deferred", i)`, then `i *= 10`: what prints, what is guaranteed? | open | |
+| Q36 | T13 | [q36.go](questions/q36.go) | Goroutines with `defer wg.Done()` and `defer fmt.Println("deferred", i)`, then `i *= 10`: what prints, what is guaranteed? | partial | (to fill in once the reason for the `deferred` values is worked out) |
 
 ## How this record is kept
 
